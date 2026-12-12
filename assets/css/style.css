@@ -511,31 +511,43 @@ header{
 }
 .about{
     flex-direction: column;
-    gap: clamp(2.5rem, 4vw, 3.75rem);
+    gap: clamp(1.5rem, 3.2vw, 3.75rem);
     width: 100%;
     max-width: 120rem;
-    padding-inline: clamp(1.25rem, 4vw, 5rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 5rem);
     box-sizing: border-box;
 }
-.about-card{
+.about-card,
+.about-card-reverse,
+.about-card-reverse-2{
     width: 100%;
     max-width: 110rem;
-    min-height: clamp(24rem, 45vh, 31.625rem);
+    min-height: clamp(18rem, 27vw, 31.625rem);
     background: #1a1a1a;
-    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: clamp(1.125rem, 2.2vw, 2.5rem);
+    justify-content: space-between;
+    align-items: stretch;
+    gap: clamp(1rem, 2.5vw, 3.5rem);
+    box-sizing: border-box;
     overflow: hidden;
 }
 .card-img,
 .card-img-reverse{
+    flex: 0 0 clamp(16rem, 45%, 51.625rem);
+    max-width: 51.625rem;
+    padding: clamp(0.75rem, 1.4vw, 1.25rem);
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
     overflow: hidden;
-    border-radius: clamp(1.5rem, 3vw, 2.5rem);
 }
 .card-img img,
 .card-img-reverse img{
-    padding: clamp(0.75rem, 1.5vw, 1.25rem);
-    border-radius: clamp(1.5rem, 3vw, 2.5rem);
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: clamp(0.875rem, 1.8vw, 1.75rem);
     transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
     display: block;
 }
@@ -544,21 +556,40 @@ header{
 .about-card-reverse-2:hover .card-img-reverse img{
     transform: scale(1.035);
 }
-.card-content{
+.card-content,
+.card-content-reverse,
+.card-content-reverse-2{
+    flex: 1 1 0%;
+    min-width: 0;
     flex-direction: column;
-    gap: clamp(1.5rem, 3.5vw, 3.75rem);
-    padding: clamp(1.5rem, 3vw, 3.75rem);
+    justify-content: space-between;
+    gap: clamp(1.25rem, 2.8vw, 3.75rem);
+    padding: clamp(1.25rem, 2.8vw, 3.75rem);
+    box-sizing: border-box;
+    word-break: keep-all;
 }
-.main-content{
+.main-content,
+.main-content-2{
     flex-direction: column;
-    gap: clamp(1rem, 2vw, 1.875rem);
+    gap: clamp(0.875rem, 1.8vw, 1.875rem);
 }
 .content-header{
     flex-direction: column;
+    gap: clamp(0.25rem, 0.5vw, 0.5rem);
 }
-.content-header .main-font{
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
+.content-header .main-font,
+.content-header-reverse .main-font{
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 2rem);
+    line-height: 1.2;
     padding: 0;
+}
+.about .font-size-20{
+    font-size: clamp(0.875rem, 0.75rem + 0.45vw, 1.25rem);
+    line-height: 1.55;
+}
+.about .font-size-16{
+    font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 1rem);
+    line-height: 1.5;
 }
 .description{
     flex-direction: column;
@@ -569,72 +600,31 @@ header{
 }
 .info-footer{
     flex-direction: column;
+    gap: clamp(0.625rem, 1.2vw, 1.063rem);
 }
 
 /* 2 */
 .header-main-text .title{
     padding: 0;
 }
-.about-card-reverse{
-    width: 100%;
-    max-width: 110rem;
-    min-height: clamp(24rem, 45vh, 31.625rem);
-    background: #1a1a1a;
-    border-radius: clamp(1.5rem, 3vw, 2.5rem);
-    gap: 14rem;
-    overflow: hidden;
-}
-.card-content-reverse{
-    padding: clamp(1.5rem, 3vw, 3.75rem);
-}
-.card-img-reverse img{
-    padding: clamp(0.75rem, 1.5vw, 1.25rem);
-    border-radius: clamp(1.5rem, 3vw, 2.5rem);
-    height: auto;  
-}
 .content-header-reverse{
     flex-direction: column;
-    gap: clamp(1rem, 2vw, 1.875rem);
-}
-.content-header-reverse .main-font{
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    gap: clamp(0.75rem, 1.6vw, 1.875rem);
 }
 
 /* 3 */
-.card-content{
-    gap: clamp(1.5rem, 3.5vw, 3.875rem);
-}
 .info{
     flex-direction: column;
+    gap: 0.25rem;
 }
 .info-title{
     font-weight: bold;
 }
-.info-footer{
-    gap: clamp(0.625rem, 1.2vw, 1.063rem);
-}
 
 /* 4 */
-.about-card-reverse-2{
-    gap: 9rem;
-    max-width: 110rem;
-    min-height: clamp(24rem, 45vh, 31.625rem);
-    background: #1a1a1a;
-    border-radius: clamp(1.5rem, 3vw, 2.5rem);
-    margin: 0 auto;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-.card-content-reverse-2{
-    padding: clamp(1.5rem, 3vw, 3.75rem);
-}
-.main-content-2{
-    gap: clamp(1rem, 2vw, 1.875rem);
-    flex-direction: column;
-}
 .description-2{
     flex-direction: column;
-    gap: clamp(1rem, 2vw, 1.875rem);
+    gap: clamp(0.875rem, 1.8vw, 1.875rem);
 }
 .info-desc-text{
     flex-direction: column;
@@ -1180,6 +1170,10 @@ header{
     .text{
         word-break: keep-all;
     }
+    .second-product .font-size-20{
+        font-size: 1rem;
+        line-height: 1.5;
+    }
 }
 @media(max-width:768px){
     .content-text{
@@ -1192,6 +1186,12 @@ header{
         background-color: #1a1a1a;
         padding: 10px 30px;
         border-radius: 20px;
+    }
+}
+@media(max-width:480px){
+    .second-product .font-size-20{
+        font-size: 0.875rem;
+        line-height: 1.6;
     }
 }
 
@@ -1286,70 +1286,46 @@ header{
 
 
 /* about */
+@media (max-width: 1280px) {
+    .about .description br,
+    .about .description-2 br {
+        display: none;
+    }
+}
 @media (max-width: 1024px) {
     .about {
-        gap: 2.5rem;
-        padding-inline: 1.25rem;
+        gap: clamp(1.5rem, 3vw, 2.25rem);
+        padding-inline: clamp(1rem, 3vw, 2rem);
     }
     .about-card,
     .about-card-reverse,
     .about-card-reverse-2 {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
         min-height: auto;
-        margin: 0 auto;
-        gap: clamp(1.5rem, 3vw, 2.5rem);
-        border-radius: 1.75rem;
+        gap: clamp(0.5rem, 2vw, 1.5rem);
     }
     .card-img,
     .card-img-reverse {
-        flex: 0 0 42%;
-        margin-left: 0;
+        flex: 0 0 43%;
     }
-    .card-img img,
-    .card-img-reverse img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        padding: 1rem;
-        border-radius: 1.75rem;
-    }
-    .card-content,
-    .card-content-reverse,
-    .card-content-reverse-2 {
-        flex: 1;
-        padding: 2rem 1.5rem 2rem 0;
-        gap: 2rem;
+    .card-content {
+        padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem) clamp(0.5rem, 1.5vw, 1.25rem);
     }
     .card-content-reverse,
     .card-content-reverse-2 {
-        padding: 2rem 0 2rem 1.5rem;
-    }
-    .content-header .main-font,
-    .content-header-reverse .main-font {
-        font-size: 1.625rem;
-    }
-    .font-size-20 {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
-    .font-size-16 {
-        font-size: 0.875rem;
+        padding: clamp(1.25rem, 2.5vw, 2rem) clamp(0.5rem, 1.5vw, 1.25rem) clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem);
     }
 }
 @media (max-width: 768px) {
     .about {
-        gap: 2rem;
-        padding-inline: 1rem;
+        gap: clamp(1.25rem, 4vw, 2rem);
+        padding-inline: clamp(0.875rem, 3vw, 1.5rem);
     }
     .about-card,
     .about-card-reverse,
     .about-card-reverse-2 {
         flex-direction: column;
-        width: 100%;
-        gap: 1.5rem;
-        border-radius: 1.5rem;
+        gap: clamp(1rem, 3vw, 1.5rem);
+        border-radius: clamp(1rem, 3vw, 1.5rem);
     }
     .about-card-reverse,
     .about-card-reverse-2 {
@@ -1358,76 +1334,25 @@ header{
     .card-img,
     .card-img-reverse {
         width: 100%;
+        max-width: 100%;
         flex: none;
+        padding: clamp(0.75rem, 2.5vw, 1rem) clamp(0.75rem, 2.5vw, 1rem) 0;
     }
     .card-img img,
     .card-img-reverse img {
         width: 100%;
-        height: 280px;
+        height: auto;
+        aspect-ratio: 786 / 466;
         object-fit: cover;
-        padding: 0.875rem 0.875rem 0;
-        border-radius: 1.5rem;
+        border-radius: clamp(0.75rem, 2.2vw, 1.25rem);
     }
     .card-content,
     .card-content-reverse,
     .card-content-reverse-2 {
         width: 100%;
-        padding: 0 1.25rem 1.5rem;
-        gap: 1.5rem;
-    }
-    .main-content,
-    .main-content-2 {
-        gap: 1.25rem;
-    }
-    .content-header-reverse {
-        gap: 1rem;
-    }
-    .content-header .main-font,
-    .content-header-reverse .main-font {
-        font-size: 1.5rem;
-    }
-    .description,
-    .description-2 {
-        gap: 0.75rem;
-    }
-}
-@media (max-width: 480px) { 
-    .about {
-        gap: 1.5rem;
-        padding-inline: 0.75rem;
-    }
-    .about-card,
-    .about-card-reverse,
-    .about-card-reverse-2 {
-        border-radius: 1.25rem;
-        gap: 1rem;
-    }
-    .card-img img,
-    .card-img-reverse img {
-        height: 220px;
-        padding: 0.75rem 0.75rem 0;
-        border-radius: 1.25rem;
-    }
-    .card-content,
-    .card-content-reverse,
-    .card-content-reverse-2 {
-        padding: 0 1rem 1.25rem;
-        gap: 1.25rem;
-    }
-    .content-header .main-font,
-    .content-header-reverse .main-font {
-        font-size: 1.25rem;
-    }
-    .font-size-20 {
-        font-size: 0.875rem;
-        line-height: 1.6;
-        word-break: keep-all;
-    }
-    .font-size-16 {
-        font-size: 0.8125rem;
-    }
-    .info-footer {
-        gap: 0.75rem;
+        flex: none;
+        padding: 0 clamp(1rem, 3.5vw, 1.5rem) clamp(1.25rem, 4vw, 1.75rem);
+        gap: clamp(1rem, 3vw, 1.5rem);
     }
 }
 
