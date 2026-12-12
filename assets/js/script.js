@@ -205,7 +205,8 @@ $('.mo-btn-r').click(function () {
     scrollTrigger: {
       trigger: brandSection,
       start: 'top 70%',
-      once: true
+      end: 'bottom top',
+      toggleActions: 'play none none reverse'
     }
   });
 
@@ -269,7 +270,8 @@ $('.mo-btn-r').click(function () {
     scrollTrigger: {
       trigger: productSection,
       start: 'top 75%',
-      once: true
+      end: 'bottom top',
+      toggleActions: 'play none none reverse'
     }
   });
 
@@ -420,7 +422,8 @@ $('.mo-btn-r').click(function () {
       scrollTrigger: {
         trigger: secondContent,
         start: 'top 80%',
-        once: true
+        end: 'bottom top',
+        toggleActions: 'play none none reverse'
       }
     });
 
@@ -451,7 +454,8 @@ $('.mo-btn-r').click(function () {
       scrollTrigger: {
         trigger: container2,
         start: 'top 75%',
-        once: true
+        end: 'bottom top',
+        toggleActions: 'play none none reverse'
       }
     });
 
@@ -560,7 +564,8 @@ $('.mo-btn-r').click(function () {
     scrollTrigger: {
       trigger: thirdSection,
       start: 'top 75%',
-      once: true
+      end: 'bottom top',
+      toggleActions: 'play none none reverse'
     }
   });
 
