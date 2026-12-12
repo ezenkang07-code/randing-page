@@ -1,27 +1,27 @@
 
-$(".mo-btn-b").mouseover(function(){
-    $(".mo-btn-b").css("background-color","#15A5B6");
+$(".mo-btn-b").mouseover(function () {
+  $(".mo-btn-b").css("background-color", "#15A5B6");
 });
-$(".mo-btn-r").mouseover(function(){
-    $(".mo-btn-r").css("background-color","#E53C30");
+$(".mo-btn-r").mouseover(function () {
+  $(".mo-btn-r").css("background-color", "#E53C30");
 });
-$(".mo-btn-b").mouseleave(function(){
-    $(".mo-btn-b").css("background-color","#FFFBDB");
+$(".mo-btn-b").mouseleave(function () {
+  $(".mo-btn-b").css("background-color", "#FFFBDB");
 });
-$(".mo-btn-r").mouseleave(function(){
-    $(".mo-btn-r").css("background-color","#FFFBDB");
+$(".mo-btn-r").mouseleave(function () {
+  $(".mo-btn-r").css("background-color", "#FFFBDB");
 });
-$(".mo-text").click(function(){
-    $(".modal-bg").fadeOut();
+$(".mo-text").click(function () {
+  $(".modal-bg").fadeOut();
 });
 
 
 
 $(".product-arrow").click(function () {
-    $(this).closest(".box").find(".modal-box").fadeIn();
+  $(this).closest(".box").find(".modal-box").fadeIn();
 });
 $(".modal-box").mouseleave(function () {
-    $(this).fadeOut();
+  $(this).fadeOut();
 });
 
 
@@ -30,34 +30,34 @@ $(".modal-box").mouseleave(function () {
 
 
 $(function () {
-    const $menuButton = $(".mo-navi");
-    const $navigation = $(".mo-gnb");
+  const $menuButton = $(".mo-navi");
+  const $navigation = $(".mo-gnb");
 
-    function setMenuOpen(isOpen) {
-        $navigation.toggleClass("is-open", isOpen);
-        $menuButton.attr("aria-expanded", isOpen);
-        $menuButton.attr("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+  function setMenuOpen(isOpen) {
+    $navigation.toggleClass("is-open", isOpen);
+    $menuButton.attr("aria-expanded", isOpen);
+    $menuButton.attr("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+  }
+
+  $menuButton.on("click", function () {
+    setMenuOpen($menuButton.attr("aria-expanded") !== "true");
+  });
+
+  $navigation.find("a").on("click", function () {
+    setMenuOpen(false);
+  });
+
+  $(document).on("keydown", function (event) {
+    if (event.key === "Escape") {
+      setMenuOpen(false);
     }
+  });
 
-    $menuButton.on("click", function () {
-        setMenuOpen($menuButton.attr("aria-expanded") !== "true");
-    });
-
-    $navigation.find("a").on("click", function () {
-        setMenuOpen(false);
-    });
-
-    $(document).on("keydown", function (event) {
-        if (event.key === "Escape") {
-            setMenuOpen(false);
-        }
-    });
-
-    $(window).on("resize", function () {
-        if (window.matchMedia("(min-width: 1025px)").matches) {
-            setMenuOpen(false);
-        }
-    });
+  $(window).on("resize", function () {
+    if (window.matchMedia("(min-width: 1025px)").matches) {
+      setMenuOpen(false);
+    }
+  });
 });
 
 
@@ -65,12 +65,12 @@ $(function () {
 
 
 
-$('.footer-arrow').click(function(){
-    alert('이메일 전송이 완료되었습니다!');
+$('.footer-arrow').click(function () {
+  alert('이메일 전송이 완료되었습니다!');
 })
 
-$('.mo-btn-r').click(function(){
-    $(location).attr('href', 'https://www.google.com');
+$('.mo-btn-r').click(function () {
+  $(location).attr('href', 'https://www.google.com');
 })
 
 
@@ -79,13 +79,10 @@ $('.mo-btn-r').click(function(){
         slidesPerView: 1.25,
         spaceBetween: 16,
         loop: true,
+        speed: 4500,
         autoplay: {
-          delay: 3000,
+          delay: 0,
           disableOnInteraction: false,
-        },
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true,
         },
         breakpoints: {
           480: {
@@ -108,7 +105,7 @@ $('.mo-btn-r').click(function(){
       });
 
 
-/* hero — GSAP Entry Animation */
+/* hero — GSAP Entry & Micro Animation */
 (function () {
   function initHeroAnimation() {
     if (typeof gsap === 'undefined') return;
@@ -117,24 +114,63 @@ $('.mo-btn-r').click(function(){
     if (!heroSection) return;
 
     var heroTexts = heroSection.querySelectorAll('.container .kv-left-text h2, .container .kv-right-text h2');
-    if (!heroTexts.length) return;
+    var centerImg = heroSection.querySelector('.kv-center-img img');
+    var scrollGuide = heroSection.querySelector('.kv-scroll');
+    var scrollArrow = scrollGuide ? scrollGuide.querySelector('svg') : null;
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
-      gsap.set(heroTexts, { clearProps: 'all' });
+      if (heroTexts.length) gsap.set(heroTexts, { clearProps: 'all' });
+      if (centerImg) gsap.set(centerImg, { clearProps: 'all' });
+      if (scrollGuide) gsap.set(scrollGuide, { clearProps: 'all' });
       return;
     }
 
-    gsap.set(heroTexts, { opacity: 0, y: 30 });
+    if (heroTexts.length) {
+      gsap.set(heroTexts, { opacity: 0, y: 30 });
+      gsap.to(heroTexts, {
+        opacity: 1,
+        y: 0,
+        duration: 1.1,
+        ease: 'power2.out',
+        stagger: 0.2,
+        delay: 0.15
+      });
+    }
 
-    gsap.to(heroTexts, {
-      opacity: 1,
-      y: 0,
-      duration: 1.1,
-      ease: 'power2.out',
-      stagger: 0.2,
-      delay: 0.15
-    });
+    if (centerImg) {
+      gsap.set(centerImg, { opacity: 0, y: 45, scale: 0.94 });
+      gsap.to(centerImg, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 1.25,
+        ease: 'power3.out',
+        delay: 0.25
+      });
+    }
+
+    if (scrollGuide) {
+      gsap.set(scrollGuide, { opacity: 0, y: 15 });
+      gsap.to(scrollGuide, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+        delay: 0.85
+      });
+
+      if (scrollArrow) {
+        gsap.to(scrollArrow, {
+          y: 6,
+          duration: 0.9,
+          repeat: -1,
+          yoyo: true,
+          ease: 'power1.inOut',
+          delay: 1.2
+        });
+      }
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -549,4 +585,33 @@ $('.mo-btn-r').click(function(){
       stagger: 0.1
     }, 0.2);
   }
+})();
+
+/* insta — GSAP ScrollTrigger Entry */
+(function () {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  var instaSection = document.querySelector('.insta');
+  if (!instaSection) return;
+
+  var instaContainer = instaSection.querySelector('.container');
+  if (!instaContainer) return;
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  gsap.set(instaContainer, { opacity: 0, y: 35 });
+  gsap.to(instaContainer, {
+    opacity: 1,
+    y: 0,
+    duration: 0.85,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: instaSection,
+      start: 'top 80%',
+      once: true
+    }
+  });
 })();

@@ -433,16 +433,11 @@
 
     <!-- about -->
     <section class="about d-flex" id="about">
-        <div class="about-card d-flex"
-            data-aos="fade-up"
-            data-aos-anchor-placement="top-bottom"
-            data-aos-offset="100"
-            data-aos-easing="ease-in-sine"
-            data-aos-duration="800">
-            <div class="card-img">
+        <div class="about-card d-flex" data-aos="fade-up" data-aos-duration="850">
+            <div class="card-img" data-aos="fade-right" data-aos-duration="900" data-aos-delay="100">
                 <img src="assets/images/pop-1-img.jpg" alt="팝업1">
             </div>
-            <div class="card-content d-flex">
+            <div class="card-content d-flex" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
                 <div class="main-content d-flex">
                     <div class="content-header d-flex">
                         <h2 class="title main-font">SIPD POP-UP STORE</h2>
@@ -465,13 +460,8 @@
             </div>
         </div>
 
-        <div class="about-card-reverse d-flex"
-            data-aos="fade-up"
-            data-aos-anchor-placement="top-bottom"
-            data-aos-offset="100"
-            data-aos-easing="ease-in-sine"
-            data-aos-duration="800">
-            <div class="card-content-reverse d-flex">
+        <div class="about-card-reverse d-flex" data-aos="fade-up" data-aos-duration="850">
+            <div class="card-content-reverse d-flex" data-aos="fade-right" data-aos-duration="900" data-aos-delay="200">
                 <div class="main-content d-flex">
                     <div class="content-header-reverse d-flex">
                         <div class="header-main-text">
@@ -489,22 +479,17 @@
                     </div>
                 </div>
             </div>
-            <div class="card-img-reverse d-flex" >
+            <div class="card-img-reverse d-flex" data-aos="fade-left" data-aos-duration="900" data-aos-delay="100">
                 <img src="assets/images/flagship-img.jpg" alt="플래그쉽">
             </div>
 
         </div>
 
-        <div class="about-card d-flex"
-            data-aos="fade-up"
-            data-aos-anchor-placement="top-bottom"
-            data-aos-offset="100"
-            data-aos-easing="ease-in-sine"
-            data-aos-duration="800">
-            <div class="card-img">
+        <div class="about-card d-flex" data-aos="fade-up" data-aos-duration="850">
+            <div class="card-img" data-aos="fade-right" data-aos-duration="900" data-aos-delay="100">
                 <img src="assets/images/pop-2-img.jpg" alt="팝업2">
             </div>
-            <div class="card-content d-flex">
+            <div class="card-content d-flex" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
                 <div class="main-content d-flex">
                     <div class="content-header d-flex">
                         <h2 class="title main-font">SIPD POP-UP STORE</h2>
@@ -529,13 +514,8 @@
             </div>
         </div>
 
-        <div class="about-card-reverse-2 d-flex"
-            data-aos="fade-up"
-            data-aos-anchor-placement="top-bottom"
-            data-aos-offset="100"
-            data-aos-easing="ease-in-sine"
-            data-aos-duration="800">
-            <div class="card-content-reverse-2 d-flex">
+        <div class="about-card-reverse-2 d-flex" data-aos="fade-up" data-aos-duration="850">
+            <div class="card-content-reverse-2 d-flex" data-aos="fade-right" data-aos-duration="900" data-aos-delay="200">
                 <div class="main-content-2 d-flex">
                     <div class="content-header-reverse d-flex">
                         <div class="header-main-text">
@@ -560,14 +540,14 @@
                     </div>
                 </div>
             </div>
-            <div class="card-img-reverse d-flex">
+            <div class="card-img-reverse d-flex" data-aos="fade-left" data-aos-duration="900" data-aos-delay="100">
                 <img src="assets/images/pop-3-img.jpg" alt="팝업3">
             </div>
         </div>
     </section>
 
-
     <!-- insta -->
+    <section class="insta" data-aos="fade-up" data-aos-duration="850">
     <section class="insta">
         <div class="container d-flex">
 
@@ -991,7 +971,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="swiper-pagination"></div>
             </div>
 
 
@@ -1073,8 +1052,13 @@
     <script src="assets/js/script.js"></script>
 
     <script>
-  AOS.init();
-</script>
+      AOS.init({
+        duration: 850,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 80
+      });
+    </script>
 </body>
 
 </html>
