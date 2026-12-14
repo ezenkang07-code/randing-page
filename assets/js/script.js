@@ -37,6 +37,13 @@ $(function () {
     $navigation.toggleClass("is-open", isOpen);
     $menuButton.attr("aria-expanded", isOpen);
     $menuButton.attr("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+    if (window.sipdLenis) {
+      if (isOpen) {
+        window.sipdLenis.stop();
+      } else {
+        window.sipdLenis.start();
+      }
+    }
   }
 
   $menuButton.on("click", function () {
@@ -103,6 +110,73 @@ $('.mo-btn-r').click(function () {
           },
         },
       });
+
+
+/* Smooth Scroll (Lenis + GSAP ScrollTrigger Sync) */
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  if (typeof Lenis !== 'undefined') {
+    var lenis = new Lenis({
+      duration: 1.15,
+      easing: function (t) {
+        return Math.min(1, 1.001 - Math.pow(2, -10 * t));
+      },
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5
+    });
+
+    window.sipdLenis = lenis;
+
+    if (typeof ScrollTrigger !== 'undefined') {
+      lenis.on('scroll', ScrollTrigger.update);
+    }
+
+    if (typeof gsap !== 'undefined') {
+      gsap.ticker.add(function (time) {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // 앵커 링크 클릭 시 부드러운 스크롤 이동
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var targetId = anchor.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+
+        var targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        var headerEl = document.querySelector('header');
+        var headerOffset = headerEl ? headerEl.offsetHeight : 0;
+
+        lenis.scrollTo(targetEl, {
+          offset: targetId === '#home' ? 0 : -headerOffset,
+          duration: 1.1
+        });
+      });
+    });
+  }
+
+  window.addEventListener('load', function () {
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.refresh();
+    }
+    if (typeof AOS !== 'undefined') {
+      AOS.refresh();
+    }
+  });
+})();
 
 
 /* hero — GSAP Entry & Micro Animation */
@@ -220,8 +294,42 @@ $('.mo-btn-r').click(function () {
     }, 0);
   }
 
+  function wrapWordsForFill(el) {
+    var spans = [];
+    var nodes = Array.prototype.slice.call(el.childNodes);
+
+    nodes.forEach(function (node) {
+      if (node.nodeType === 3) {
+        var text = node.nodeValue;
+        if (!text) return;
+        var parts = text.replace(/\s+/g, ' ').split(/(\s+)/);
+        var frag = document.createDocumentFragment();
+
+        parts.forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            var span = document.createElement('span');
+            span.className = 'brand-reveal-word';
+            span.textContent = part;
+            frag.appendChild(span);
+            spans.push(span);
+          }
+        });
+
+        el.replaceChild(frag, node);
+      } else if (node.nodeType === 1 && node.tagName !== 'BR') {
+        spans = spans.concat(wrapWordsForFill(node));
+      }
+    });
+
+    return spans;
+  }
+
   brandInfos.forEach(function (info, index) {
     var title = info.querySelector('.brand-title h1');
+    var desc = info.querySelector('.brand-desc');
     var paragraphs = info.querySelectorAll('.brand-desc p');
     var startAt = index === 0 ? 0.15 : 0.55;
 
@@ -234,14 +342,26 @@ $('.mo-btn-r').click(function () {
       }, startAt);
     }
 
-    if (paragraphs.length) {
-      gsap.set(paragraphs, { opacity: 0, y: 36 });
-      tl.to(paragraphs, {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        stagger: 0.12
-      }, startAt + 0.18);
+    if (desc && paragraphs.length) {
+      var words = [];
+      paragraphs.forEach(function (p) {
+        words = words.concat(wrapWordsForFill(p));
+      });
+
+      if (words.length) {
+        gsap.to(words, {
+          color: '#FBF8EC',
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: desc,
+            start: 'top 82%',
+            end: 'bottom 52%',
+            scrub: 0.6
+          }
+        });
+      }
     }
   });
 })();
@@ -421,30 +541,30 @@ $('.mo-btn-r').click(function () {
     var headerTl = gsap.timeline({
       scrollTrigger: {
         trigger: secondContent,
-        start: 'top 80%',
+        start: 'top 68%',
         end: 'bottom top',
         toggleActions: 'play none none reverse'
       }
     });
 
     if (title) {
-      gsap.set(title, { opacity: 0, y: 32 });
+      gsap.set(title, { opacity: 0, y: 54 });
       headerTl.to(title, {
         opacity: 1,
         y: 0,
-        duration: 0.85,
+        duration: 0.95,
         ease: 'power3.out'
       }, 0);
     }
 
     if (desc) {
-      gsap.set(desc, { opacity: 0, y: 22 });
+      gsap.set(desc, { opacity: 0, y: 38 });
       headerTl.to(desc, {
         opacity: 1,
         y: 0,
-        duration: 0.75,
+        duration: 0.85,
         ease: 'power3.out'
-      }, 0.15);
+      }, 0.18);
     }
   }
 
@@ -453,7 +573,7 @@ $('.mo-btn-r').click(function () {
     var bodyTl = gsap.timeline({
       scrollTrigger: {
         trigger: container2,
-        start: 'top 75%',
+        start: 'top 66%',
         end: 'bottom top',
         toggleActions: 'play none none reverse'
       }
@@ -461,27 +581,30 @@ $('.mo-btn-r').click(function () {
 
     // 2-1. 오크통 이미지 등장 및 데스크톱 패럴랙스
     if (barrelWrapper && window.getComputedStyle(barrelWrapper).display !== 'none') {
-      gsap.set(barrelWrapper, { opacity: 0, y: 44, scale: 0.94 });
+      gsap.set(barrelWrapper, { opacity: 0, y: 72, scale: 0.86 });
       bodyTl.to(barrelWrapper, {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 1.05,
+        duration: 1.15,
         ease: 'power3.out'
       }, 0);
 
       var canParallax = window.matchMedia('(min-width: 1025px)').matches;
       if (canParallax && barrelImg) {
-        gsap.to(barrelImg, {
-          yPercent: 8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: container2,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2
+        gsap.fromTo(barrelImg,
+          { yPercent: -8 },
+          {
+            yPercent: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: container2,
+              start: 'top bottom',
+              end: 'bottom 80%',
+              scrub: 1.1
+            }
           }
-        });
+        );
       }
     }
 
@@ -490,51 +613,57 @@ $('.mo-btn-r').click(function () {
       var isMobileLayout = window.matchMedia('(max-width: 768px)').matches;
 
       stepItems.forEach(function (item, index) {
-        var startTime = 0.2 + (index * 0.22);
+        var startTime = 0.18 + (index * 0.28);
         var badge = item.querySelector('p.font-size-20');
         var lineSvg = item.querySelector('svg');
         var subText = item.querySelector('.content-sub-text');
 
         if (isMobileLayout) {
-          gsap.set(item, { opacity: 0, y: 28 });
-          bodyTl.to(item, {
+          gsap.set(item, { opacity: 0, y: 48 });
+          gsap.to(item, {
             opacity: 1,
             y: 0,
-            duration: 0.75,
-            ease: 'power3.out'
-          }, startTime);
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 82%',
+              end: 'bottom top',
+              toggleActions: 'play none none reverse'
+            }
+          });
         } else {
-          // 뱃지: 살짝 왼쪽에서 안착
+          // 뱃지: 왼쪽에서 안착
           if (badge) {
-            gsap.set(badge, { opacity: 0, x: -16 });
+            gsap.set(badge, { opacity: 0, x: -36 });
             bodyTl.to(badge, {
               opacity: 1,
               x: 0,
-              duration: 0.5,
-              ease: 'power2.out'
+              duration: 0.6,
+              ease: 'power3.out'
             }, startTime);
           }
 
-          // 지시선(SVG): 오크통 쪽에서 오른쪽으로 부드럽게 드로잉
+          // 지시선(SVG): 오크통 쪽에서 오른쪽으로 선명하게 드로잉
           if (lineSvg) {
             gsap.set(lineSvg, { opacity: 0, scaleX: 0, transformOrigin: 'left center' });
             bodyTl.to(lineSvg, {
               opacity: 1,
               scaleX: 1,
-              duration: 0.55,
-              ease: 'power2.out'
-            }, startTime + 0.1);
+              duration: 0.7,
+              ease: 'power2.inOut'
+            }, startTime + 0.12);
           }
 
-          // 서브 텍스트: 선이 그어진 후 우측에서 자연스럽게 슬라이드인
+          // 서브 텍스트: 선이 그어진 후 우측에서 슬라이드인
           if (subText) {
-            gsap.set(subText, { opacity: 0, x: 20 });
+            gsap.set(subText, { opacity: 0, x: 48 });
             bodyTl.to(subText, {
               opacity: 1,
               x: 0,
-              duration: 0.7,
+              duration: 0.8,
               ease: 'power3.out'
-            }, startTime + 0.18);
+            }, startTime + 0.24);
           }
         }
       });
@@ -542,7 +671,7 @@ $('.mo-btn-r').click(function () {
   }
 })();
 
-/* third-product — GSAP Ingredients & Moments */
+/* third-product — GSAP Radial Burst & Centerpiece Float */
 (function () {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
@@ -552,44 +681,175 @@ $('.mo-btn-r').click(function () {
   if (!thirdSection) return;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var centerWrap = thirdSection.querySelector('.center-image');
   var centerImg = thirdSection.querySelector('.center-image img');
-  var textItems = thirdSection.querySelectorAll('.text-item');
+  var leftItems = thirdSection.querySelectorAll('.left-column .text-item');
+  var rightItems = thirdSection.querySelectorAll('.right-column .text-item');
+  var allItems = thirdSection.querySelectorAll('.text-item');
+  var highlights = thirdSection.querySelectorAll('.text-item .highlight');
 
   if (reduceMotion) {
-    gsap.set([centerImg].concat(Array.from(textItems)), { clearProps: 'all' });
+    gsap.set([centerWrap, centerImg].concat(Array.from(allItems), Array.from(highlights)), { clearProps: 'all' });
     return;
   }
 
   var thirdTl = gsap.timeline({
     scrollTrigger: {
       trigger: thirdSection,
-      start: 'top 75%',
+      start: 'top 66%',
       end: 'bottom top',
       toggleActions: 'play none none reverse'
     }
   });
 
-  if (centerImg) {
-    gsap.set(centerImg, { opacity: 0, scale: 0.88, y: 30 });
-    thirdTl.to(centerImg, {
+  // 1. 중앙 맥주잔 일러스트: 탄성 있게 팝업 등장 + 부드러운 부유(Float) 모션
+  if (centerWrap) {
+    gsap.set(centerWrap, { opacity: 0, scale: 0.65, rotation: -6 });
+    thirdTl.to(centerWrap, {
       opacity: 1,
       scale: 1,
-      y: 0,
+      rotation: 0,
       duration: 1.0,
-      ease: 'power3.out'
+      ease: 'back.out(1.6)'
     }, 0);
   }
 
-  if (textItems.length) {
-    gsap.set(textItems, { opacity: 0, y: 24 });
-    thirdTl.to(textItems, {
+  if (centerImg) {
+    gsap.fromTo(centerImg,
+      { y: -6 },
+      {
+        y: 6,
+        duration: 2.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      }
+    );
+  }
+
+  // 2. 좌/우 텍스트: 중앙 맥주잔을 기준으로 바깥쪽으로 대칭 방사형 확산
+  var isMobileLayout = window.matchMedia('(max-width: 768px)').matches;
+
+  if (isMobileLayout) {
+    allItems.forEach(function (item, index) {
+      var fromX = index % 2 === 0 ? -42 : 42;
+      gsap.set(item, { opacity: 0, x: fromX, scale: 0.94 });
+      thirdTl.to(item, {
+        opacity: 1,
+        x: 0,
+        scale: 1,
+        duration: 0.75,
+        ease: 'back.out(1.25)'
+      }, 0.2 + (index * 0.12));
+    });
+  } else {
+    var pairCount = Math.max(leftItems.length, rightItems.length);
+    for (var i = 0; i < pairCount; i++) {
+      var pairStart = 0.22 + (i * 0.2);
+
+      if (leftItems[i]) {
+        gsap.set(leftItems[i], { opacity: 0, x: 75, scale: 0.86 });
+        thirdTl.to(leftItems[i], {
+          opacity: 1,
+          x: 0,
+          scale: 1,
+          duration: 0.85,
+          ease: 'back.out(1.3)'
+        }, pairStart);
+      }
+
+      if (rightItems[i]) {
+        gsap.set(rightItems[i], { opacity: 0, x: -75, scale: 0.86 });
+        thirdTl.to(rightItems[i], {
+          opacity: 1,
+          x: 0,
+          scale: 1,
+          duration: 0.85,
+          ease: 'back.out(1.3)'
+        }, pairStart);
+      }
+    }
+  }
+
+  // 3. 노란색 포인트 텍스트 하이라이트 글로우 플래시
+  if (highlights.length) {
+    thirdTl.fromTo(highlights,
+      { textShadow: '0 0 18px rgba(254, 212, 71, 0.75)' },
+      {
+        textShadow: '0 0 0px rgba(254, 212, 71, 0)',
+        duration: 0.9,
+        stagger: 0.08,
+        ease: 'power2.out'
+      },
+      0.55
+    );
+  }
+})();
+
+/* about — GSAP Delayed ScrollTrigger (third-product 다음 스크롤 시 등장) */
+(function () {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  var aboutSection = document.querySelector('#about');
+  if (!aboutSection) return;
+
+  var cards = aboutSection.querySelectorAll('.about-card, .about-card-reverse, .about-card-reverse-2');
+  if (!cards.length) return;
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    gsap.set(cards, { clearProps: 'all' });
+    return;
+  }
+
+  cards.forEach(function (card, index) {
+    var img = card.querySelector('.card-img, .card-img-reverse');
+    var content = card.querySelector('.card-content, .card-content-reverse, .card-content-reverse-2');
+    var isReverse = card.classList.contains('about-card-reverse') || card.classList.contains('about-card-reverse-2');
+
+    // 첫 번째 카드는 third-product와 동시에 올라오지 않도록 한 번 더 스크롤한 시점(top 50%)에 등장
+    var triggerStart = index === 0 ? 'top 50%' : 'top 72%';
+
+    gsap.set(card, { opacity: 0, y: 60 });
+
+    var cardTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: card,
+        start: triggerStart,
+        end: 'bottom top',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    cardTl.to(card, {
       opacity: 1,
       y: 0,
-      duration: 0.7,
-      ease: 'power2.out',
-      stagger: 0.1
-    }, 0.2);
-  }
+      duration: 0.85,
+      ease: 'power3.out'
+    }, 0);
+
+    if (img) {
+      gsap.set(img, { opacity: 0, x: isReverse ? 36 : -36 });
+      cardTl.to(img, {
+        opacity: 1,
+        x: 0,
+        duration: 0.85,
+        ease: 'power3.out'
+      }, 0.1);
+    }
+
+    if (content) {
+      gsap.set(content, { opacity: 0, x: isReverse ? -36 : 36 });
+      cardTl.to(content, {
+        opacity: 1,
+        x: 0,
+        duration: 0.85,
+        ease: 'power3.out'
+      }, 0.16);
+    }
+  });
 })();
 
 /* insta — GSAP ScrollTrigger Entry */
