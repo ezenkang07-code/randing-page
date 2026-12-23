@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ezenkang07-code.github.io/randing-page/sitemap.xml
